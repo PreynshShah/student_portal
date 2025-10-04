@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - PM Internship Scheme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8BC34A;
+            --primary-light: #AED581;
+            --primary-lighter: #F1F8E9;
+            --text: #5D4037;
+            --text-light: #8D6E63;
+            --background: #FAFAFA;
+            --card: #FFFFFF;
+            --border: #E0E0E0;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary-lighter);
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+        
+        .sidebar {
+            width: 240px;
+            background-color: var(--card);
+            padding: 1.5rem 1rem;
+            border-right: 1px solid var(--border);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary-lighter);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: var(--background);
+        }
+        
+        .welcome-section {
+            margin-bottom: 1.5rem;
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .welcome-section h1 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .welcome-section p {
+            color: var(--text-light);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            text-align: center;
+            transition: transform 0.2s;
+            border-top: 3px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .stat-card h3 {
+            font-size: 1.75rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+        
+        /* Section Title */
+        .section-title {
+            margin: 1.5rem 0 1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .section-title h2 {
+            font-size: 1.3rem;
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .view-all:hover {
+            text-decoration: underline;
+        }
+        
+        /* Internship Matches */
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        
+        .match-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-left: 3px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .match-title {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .match-score {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--text);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .match-details {
+            margin-bottom: 1.25rem;
+        }
+        
+        .match-detail {
+            display: flex;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .match-detail i {
+            width: 18px;
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .skill-match-info {
+            background-color: var(--primary-lighter);
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin: 0.75rem 0;
+            border-left: 2px solid var(--primary);
+        }
+        
+        .skill-match-info h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+        
+        .skill-match-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .match-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-lighter);
+        }
+        
+        /* Profile Completion */
+        .profile-completion {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            margin-top: 1.5rem;
+        }
+        
+        .completion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .completion-bar {
+            height: 6px;
+            background-color: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .completion-progress {
+            height: 100%;
+            background-color: var(--primary);
+            width: 94%;
+        }
+        
+        .completion-text {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-top: 1rem;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                margin-right: 1rem;
+            }
+            
+            .sidebar-menu a {
+                white-space: nowrap;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>PM Internship Scheme</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Dashboard</a></li>
+                        <li><a href="internship.html">Internship</a></li>
+                        <li><a href="documents.html">Documents</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-avatar">PS</div>
+                    <span>Preyansh Shah</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-user-graduate"></i>
+                <h2>Student Portal</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="my_profile.html"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                <li><a href="internship.html"><i class="fas fa-briefcase"></i> Internship</a></li>
+                <li><a href="documents.html"><i class="fas fa-file-alt"></i> Documents</a></li>
+                <li><a href="setting.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="welcome-section">
+                <h1>Welcome back, Rahul!</h1>
+                <p>Here's your internship matching dashboard powered by AI technology</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Internship Matches</p>
+                </div>
+                <div class="stat-card">
+                    <h3>5</h3>
+                    <p>Applications Sent</p>
+                </div>
+                <div class="stat-card">
+                    <h3>2</h3>
+                    <p>Interviews Scheduled</p>
+                </div>
+                <div class="stat-card">
+                    <h3>94%</h3>
+                    <p>Profile Completion</p>
+                </div>
+            </div>
+
+            <!-- Top Internship Matches -->
+            <div class="section-title">
+                <h2>Your Top Internship Matches</h2>
+                <a href="#" class="view-all">View All Matches</a>
+            </div>
+
+            <div class="matches-grid">
+                <!-- Match 1 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div>
+                            <h3 class="match-title">Software Development Intern</h3>
+                        </div>
+                        <span class="match-score">96% Match</span>
+                    </div>
+                    <div class="match-details">
+                        <div class="match-detail">
+                            <i class="fas fa-building"></i>
+                            <span><strong>Company:</strong> Tech Innovations Ltd.</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><strong>Location:</strong> Bangalore, Karnataka</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Duration:</strong> 3 months</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Stipend:</strong> ₹25,000/month</span>
+                        </div>
+                    </div>
+                    <div class="skill-match-info">
+                        <h4>Skill Match Analysis</h4>
+                        <p>Your profile strongly aligns with this position's requirements. The AI has identified excellent compatibility based on your skills and experience.</p>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn btn-primary">Apply Now</button>
+                        <button class="btn btn-outline">Save</button>
+                    </div>
+                </div>
+
+                <!-- Match 2 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div>
+                            <h3 class="match-title">Data Science Intern</h3>
+                        </div>
+                        <span class="match-score">92% Match</span>
+                    </div>
+                    <div class="match-details">
+                        <div class="match-detail">
+                            <i class="fas fa-building"></i>
+                            <span><strong>Company:</strong> Analytics Pro</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><strong>Location:</strong> Hyderabad, Telangana</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Duration:</strong> 6 months</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Stipend:</strong> ₹30,000/month</span>
+                        </div>
+                    </div>
+                    <div class="skill-match-info">
+                        <h4>Skill Match Analysis</h4>
+                        <p>Your technical background and analytical skills make you a strong candidate for this role. The match is based on multiple skill factors.</p>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn btn-primary">Apply Now</button>
+                        <button class="btn btn-outline">Save</button>
+                    </div>
+                </div>
+
+                <!-- Match 3 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div>
+                            <h3 class="match-title">UX/UI Design Intern</h3>
+                        </div>
+                        <span class="match-score">88% Match</span>
+                    </div>
+                    <div class="match-details">
+                        <div class="match-detail">
+                            <i class="fas fa-building"></i>
+                            <span><strong>Company:</strong> Creative Solutions</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span><strong>Location:</strong> Remote</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-clock"></i>
+                            <span><strong>Duration:</strong> 4 months</span>
+                        </div>
+                        <div class="match-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Stipend:</strong> ₹20,000/month</span>
+                        </div>
+                    </div>
+                    <div class="skill-match-info">
+                        <h4>Skill Match Analysis</h4>
+                        <p>Your creative portfolio and design thinking approach align well with this position. The AI has identified good compatibility for this role.</p>
+                    </div>
+                    <div class="match-actions">
+                        <button class="btn btn-primary">Apply Now</button>
+                        <button class="btn btn-outline">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Completion -->
+            <div class="profile-completion">
+                <div class="completion-header">
+                    <h3>Profile Completion</h3>
+                    <span>94%</span>
+                </div>
+                <div class="completion-bar">
+                    <div class="completion-progress"></div>
+                </div>
+                <p class="completion-text">Complete your profile to get better internship matches</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PM Internship Scheme</h3>
+                    <p>Connecting talent with opportunity through AI-powered matching.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Internships</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@pminternship.gov.in</li>
+                        <li><i class="fas fa-phone"></i> +91-11-12345678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Government Complex, New Delhi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PM Internship Scheme. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click event to sidebar menu items
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Removed e.preventDefault() to allow navigation
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add click event to apply buttons
+            const applyButtons = document.querySelectorAll('.btn-primary');
+            applyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const internshipTitle = this.closest('.match-card').querySelector('.match-title').textContent;
+                    alert(`Application started for: ${internshipTitle}`);
+                });
+            });
+            
+            // Add click event to save buttons
+            const saveButtons = document.querySelectorAll('.btn-outline');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const internshipTitle = this.closest('.match-card').querySelector('.match-title').textContent;
+                    alert(`Saved internship: ${internshipTitle}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

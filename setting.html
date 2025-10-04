@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - PM Internship Scheme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8BC34A;
+            --primary-light: #AED581;
+            --primary-lighter: #F1F8E9;
+            --text: #5D4037;
+            --text-light: #8D6E63;
+            --background: #FAFAFA;
+            --card: #FFFFFF;
+            --border: #E0E0E0;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary-lighter);
+            color: var(--primary);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+        
+        .sidebar {
+            width: 240px;
+            background-color: var(--card);
+            padding: 1.5rem 1rem;
+            border-right: 1px solid var(--border);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary-lighter);
+            color: var(--primary);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: var(--background);
+        }
+        
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-title h1 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .page-title p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Settings Layout */
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 1.5rem;
+        }
+        
+        /* Settings Sidebar */
+        .settings-sidebar {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            height: fit-content;
+        }
+        
+        .settings-nav {
+            list-style: none;
+        }
+        
+        .settings-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .settings-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .settings-nav a:hover, .settings-nav a.active {
+            background-color: var(--primary-lighter);
+            color: var(--primary);
+        }
+        
+        .settings-nav i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Settings Content */
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .settings-section {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .section-header {
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .section-description {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 0;
+        }
+        
+        .toggle-label {
+            flex: 1;
+        }
+        
+        .toggle-title {
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .toggle-description {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Radio and Checkbox Groups */
+        .radio-group, .checkbox-group {
+            margin-bottom: 1rem;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 0.75rem;
+        }
+        
+        .option-label {
+            font-size: 0.9rem;
+        }
+        
+        .option-description {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        /* Danger Zone */
+        .danger-zone {
+            border: 1px solid #ffcdd2;
+            background-color: #ffebee;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+        
+        .danger-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: #d32f2f;
+        }
+        
+        .danger-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .danger-description {
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-lighter);
+        }
+        
+        .btn-danger {
+            background-color: #d32f2f;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #b71c1c;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                margin-top: 1rem;
+            }
+            
+            .sidebar-menu li {
+                margin-bottom: 0;
+                margin-right: 1rem;
+            }
+            
+            .sidebar-menu a {
+                white-space: nowrap;
+            }
+            
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>PM Internship Scheme</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Dashboard</a></li>
+                        <li><a href="internships.html">Internship</a></li>
+                        <li><a href="documents.html">Documents</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu">
+                    <div class="user-avatar">PS</div>
+                    <span>Preyansh Shah</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-user-graduate"></i>
+                <h2>Student Portal</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="my_profile.html"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                <li><a href="internship.html"><i class="fas fa-briefcase"></i> Internship</a></li>
+                <li><a href="documents.html"><i class="fas fa-file-alt"></i> Documents</a></li>
+                <li><a href="setting.html" class="active"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Account Settings</h1>
+                    <p>Manage your account preferences and privacy settings</p>
+                </div>
+                <div class="last-login">
+                    <span>Last login: 2 hours ago</span>
+                </div>
+            </div>
+
+            <!-- Settings Layout -->
+            <div class="settings-layout">
+                <!-- Settings Sidebar -->
+                <div class="settings-sidebar">
+                    <ul class="settings-nav">
+                        <li><a href="#account" class="active"><i class="fas fa-user-cog"></i> Account</a></li>
+                        <li><a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy & Security</a></li>
+                        <li><a href="#notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="#help"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="settings-content">
+                    <!-- Account Settings -->
+                    <div class="settings-section" id="account">
+                        <div class="section-header">
+                            <h3 class="section-title">Account Information</h3>
+                            <p class="section-description">Update your personal information and account details</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div>
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" value="Rahul">
+                                </div>
+                                <div>
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" value="Sharma">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="rahul.sharma@example.com">
+                            <div class="form-hint">This email will be used for account notifications</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" value="+91 98765 43210">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" placeholder="Enter current password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" placeholder="Enter new password">
+                            <div class="form-hint">Password must be at least 8 characters long</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" placeholder="Confirm new password">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <!-- Privacy & Security -->
+                    <div class="settings-section" id="privacy">
+                        <div class="section-header">
+                            <h3 class="section-title">Privacy & Security</h3>
+                            <p class="section-description">Control your privacy settings and security preferences</p>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Profile Visibility</div>
+                                <div class="toggle-description">Allow companies to view your profile</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Data Sharing for AI Matching</div>
+                                <div class="toggle-description">Allow use of your data to improve matching algorithms</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Two-Factor Authentication</div>
+                                <div class="toggle-description">Add an extra layer of security to your account</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Login Notifications</div>
+                                <div class="toggle-description">Get notified when someone logs into your account</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Save Privacy Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="settings-section" id="notifications">
+                        <div class="section-header">
+                            <h3 class="section-title">Notification Preferences</h3>
+                            <p class="section-description">Choose how and when you want to be notified</p>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Email Notifications</div>
+                                <div class="toggle-description">Receive notifications via email</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">Push Notifications</div>
+                                <div class="toggle-description">Receive browser push notifications</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-group">
+                            <div class="toggle-label">
+                                <div class="toggle-title">SMS Notifications</div>
+                                <div class="toggle-description">Receive text message notifications</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <h4 style="margin: 1.5rem 0 1rem; font-size: 0.95rem;">Notification Types</h4>
+                        
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="match-notifications" checked>
+                                <div>
+                                    <label for="match-notifications" class="option-label">New Internship Matches</label>
+                                    <div class="option-description">Get notified when new internships match your profile</div>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="application-updates" checked>
+                                <div>
+                                    <label for="application-updates" class="option-label">Application Updates</label>
+                                    <div class="option-description">Receive updates on your internship applications</div>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="interview-alerts" checked>
+                                <div>
+                                    <label for="interview-alerts" class="option-label">Interview Alerts</label>
+                                    <div class="option-description">Get reminders for upcoming interviews</div>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="deadline-reminders">
+                                <div>
+                                    <label for="deadline-reminders" class="option-label">Application Deadlines</label>
+                                    <div class="option-description">Receive reminders for approaching application deadlines</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-primary">Save Notification Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-section">
+                        <div class="danger-zone">
+                            <div class="danger-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h3 class="danger-title">Danger Zone</h3>
+                            </div>
+                            <p class="danger-description">These actions are irreversible. Please proceed with caution.</p>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Deactivate Account</label>
+                                <div class="form-hint">Temporarily deactivate your account. You can reactivate it later.</div>
+                                <button class="btn btn-outline" style="margin-top: 0.5rem;">Deactivate Account</button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Delete Account</label>
+                                <div class="form-hint">Permanently delete your account and all associated data. This action cannot be undone.</div>
+                                <button class="btn btn-danger" style="margin-top: 0.5rem;">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PM Internship Scheme</h3>
+                    <p>Connecting talent with opportunity through AI-powered matching.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="dashboard.html">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="internships.html">Internships</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@pminternship.gov.in</li>
+                        <li><i class="fas fa-phone"></i> +91-11-12345678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Government Complex, New Delhi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PM Internship Scheme. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click event to sidebar menu items
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Removed e.preventDefault() to allow navigation
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Settings navigation
+            const settingsNavItems = document.querySelectorAll('.settings-nav a');
+            settingsNavItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    settingsNavItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to the corresponding section
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Save buttons
+            const saveButtons = document.querySelectorAll('.btn-primary');
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.settings-section');
+                    const sectionTitle = section.querySelector('.section-title').textContent;
+                    alert(`${sectionTitle} have been saved successfully!`);
+                });
+            });
+            
+            // Cancel button
+            const cancelButton = document.querySelector('.btn-outline');
+            if (cancelButton) {
+                cancelButton.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to cancel? Any unsaved changes will be lost.')) {
+                        // In a real app, this would reset the form
+                        alert('Changes have been discarded.');
+                    }
+                });
+            }
+            
+            // Danger zone buttons
+            const deactivateButton = document.querySelector('.btn-outline[style]');
+            if (deactivateButton) {
+                deactivateButton.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to deactivate your account? You can reactivate it later by logging in.')) {
+                        alert('Your account has been deactivated.');
+                    }
+                });
+            }
+            
+            const deleteButton = document.querySelector('.btn-danger');
+            if (deleteButton) {
+                deleteButton.addEventListener('click', function() {
+                    if (confirm('WARNING: This will permanently delete your account and all associated data. This action cannot be undone. Are you absolutely sure?')) {
+                        if (confirm('Please type "DELETE" to confirm:')) {
+                            alert('Your account has been scheduled for deletion.');
+                        }
+                    }
+                });
+            }
+            
+            // Toggle switch functionality
+            const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+            toggleSwitches.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const toggleTitle = this.closest('.toggle-group').querySelector('.toggle-title').textContent;
+                    const status = this.checked ? 'enabled' : 'disabled';
+                    console.log(`${toggleTitle} has been ${status}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

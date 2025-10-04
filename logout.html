@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout - PM Internship Scheme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8BC34A;
+            --primary-light: #AED581;
+            --primary-lighter: #F1F8E9;
+            --text: #5D4037;
+            --text-light: #8D6E63;
+            --background: #FAFAFA;
+            --card: #FFFFFF;
+            --border: #E0E0E0;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        
+        /* Logout Card */
+        .logout-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .logout-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-lighter);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        .logout-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .logout-message {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .user-info {
+            background: var(--primary-lighter);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .user-details {
+            text-align: left;
+            flex: 1;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .logout-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+            min-width: 120px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-lighter);
+            transform: translateY(-2px);
+        }
+        
+        .countdown {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .countdown-number {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            color: var(--text);
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Success State */
+        .logout-success {
+            display: none;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-lighter);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logout-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .logout-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logout-card {
+                padding: 1.5rem;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-details {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>PM Internship Scheme</h1>
+                </div>
+                <div class="header-info">
+                    <span>Student Portal</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="logout-card">
+            <!-- Logout Confirmation -->
+            <div class="logout-confirmation" id="logoutConfirmation">
+                <div class="logout-icon">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <h2 class="logout-title">Ready to Leave?</h2>
+                <p class="logout-message">
+                    Are you sure you want to log out? You'll need to sign in again to access your account.
+                </p>
+                
+                <div class="user-info">
+                    <div class="user-avatar">PS</div>
+                    <div class="user-details">
+                        <div class="user-name">Preyansh Shah</div>
+                        <div class="user-email">shahpreyansh8@gmail.com</div>
+                    </div>
+                </div>
+                
+                <div class="logout-actions">
+                    <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+                    <button class="btn btn-primary" id="logoutBtn">Log Out</button>
+                </div>
+                
+                <div class="countdown">
+                    Auto-redirect in <span class="countdown-number" id="countdown">10</span> seconds
+                </div>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="logout-success" id="logoutSuccess">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="logout-title">Successfully Logged Out</h2>
+                <p class="logout-message">
+                    You have been successfully logged out of your account.
+                </p>
+                <div class="logout-actions">
+                    <button class="btn btn-primary" id="loginBtn">Sign In Again</button>
+                </div>
+                <div class="countdown">
+                    Redirecting to login page in <span class="countdown-number" id="redirectCountdown">5</span> seconds
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PM Internship Scheme</h3>
+                    <p>Connecting talent with opportunity through AI-powered matching.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="dashboard.html">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="internships.html">Internships</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@pminternship.gov.in</li>
+                        <li><i class="fas fa-phone"></i> +91-11-12345678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Government Complex, New Delhi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PM Internship Scheme. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutConfirmation = document.getElementById('logoutConfirmation');
+            const logoutSuccess = document.getElementById('logoutSuccess');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const countdownElement = document.getElementById('countdown');
+            const redirectCountdownElement = document.getElementById('redirectCountdown');
+            
+            let countdown = 10;
+            let redirectCountdown = 5;
+            let countdownInterval;
+            let redirectInterval;
+            
+            // Start the initial countdown
+            startCountdown();
+            
+            function startCountdown() {
+                countdownInterval = setInterval(function() {
+                    countdown--;
+                    countdownElement.textContent = countdown;
+                    
+                    if (countdown <= 0) {
+                        clearInterval(countdownInterval);
+                        performLogout();
+                    }
+                }, 1000);
+            }
+            
+            function performLogout() {
+                // Show success message
+                logoutConfirmation.style.display = 'none';
+                logoutSuccess.style.display = 'block';
+                
+                // Start redirect countdown
+                redirectInterval = setInterval(function() {
+                    redirectCountdown--;
+                    redirectCountdownElement.textContent = redirectCountdown;
+                    
+                    if (redirectCountdown <= 0) {
+                        clearInterval(redirectInterval);
+                        redirectToLogin();
+                    }
+                }, 1000);
+            }
+            
+            function redirectToLogin() {
+                // In a real application, this would redirect to the login page
+                alert('Redirecting to login page...');
+                // window.location.href = 'login.html';
+            }
+            
+            // Cancel button event
+            cancelBtn.addEventListener('click', function() {
+                clearInterval(countdownInterval);
+                // In a real application, this would redirect back to the previous page or dashboard
+                alert('Logout cancelled. Redirecting to dashboard...');
+                // window.location.href = 'dashboard.html';
+            });
+            
+            // Logout button event
+            logoutBtn.addEventListener('click', function() {
+                clearInterval(countdownInterval);
+                performLogout();
+            });
+            
+            // Login button event (after logout)
+            loginBtn.addEventListener('click', function() {
+                clearInterval(redirectInterval);
+                redirectToLogin();
+            });
+            
+            // Reset countdown on user interaction
+            document.addEventListener('mousemove', resetCountdown);
+            document.addEventListener('keypress', resetCountdown);
+            
+            function resetCountdown() {
+                if (logoutConfirmation.style.display !== 'none') {
+                    clearInterval(countdownInterval);
+                    countdown = 10;
+                    countdownElement.textContent = countdown;
+                    startCountdown();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
